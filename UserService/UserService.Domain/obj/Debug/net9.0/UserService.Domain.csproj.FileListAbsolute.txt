@@ -1,0 +1,11 @@
+C:\GIC\UserService.Domain\bin\Debug\net9.0\UserService.Domain.deps.json
+C:\GIC\UserService.Domain\bin\Debug\net9.0\UserService.Domain.dll
+C:\GIC\UserService.Domain\bin\Debug\net9.0\UserService.Domain.pdb
+C:\GIC\UserService.Domain\obj\Debug\net9.0\UserService.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\GIC\UserService.Domain\obj\Debug\net9.0\UserService.Domain.AssemblyInfoInputs.cache
+C:\GIC\UserService.Domain\obj\Debug\net9.0\UserService.Domain.AssemblyInfo.cs
+C:\GIC\UserService.Domain\obj\Debug\net9.0\UserService.Domain.csproj.CoreCompileInputs.cache
+C:\GIC\UserService.Domain\obj\Debug\net9.0\UserService.Domain.dll
+C:\GIC\UserService.Domain\obj\Debug\net9.0\refint\UserService.Domain.dll
+C:\GIC\UserService.Domain\obj\Debug\net9.0\UserService.Domain.pdb
+C:\GIC\UserService.Domain\obj\Debug\net9.0\ref\UserService.Domain.dll

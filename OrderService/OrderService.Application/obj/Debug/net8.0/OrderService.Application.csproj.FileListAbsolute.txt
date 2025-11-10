@@ -1,0 +1,17 @@
+C:\GIC\OrderService.Application\bin\Debug\net8.0\OrderService.Application.deps.json
+C:\GIC\OrderService.Application\bin\Debug\net8.0\OrderService.Application.dll
+C:\GIC\OrderService.Application\bin\Debug\net8.0\OrderService.Application.pdb
+C:\GIC\OrderService.Application\bin\Debug\net8.0\OrderService.Domain.dll
+C:\GIC\OrderService.Application\bin\Debug\net8.0\OrderService.Infrastructure.dll
+C:\GIC\OrderService.Application\bin\Debug\net8.0\OrderService.Domain.pdb
+C:\GIC\OrderService.Application\bin\Debug\net8.0\OrderService.Infrastructure.pdb
+C:\GIC\OrderService.Application\obj\Debug\net8.0\OrderService.Application.csproj.AssemblyReference.cache
+C:\GIC\OrderService.Application\obj\Debug\net8.0\OrderService.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\GIC\OrderService.Application\obj\Debug\net8.0\OrderService.Application.AssemblyInfoInputs.cache
+C:\GIC\OrderService.Application\obj\Debug\net8.0\OrderService.Application.AssemblyInfo.cs
+C:\GIC\OrderService.Application\obj\Debug\net8.0\OrderService.Application.csproj.CoreCompileInputs.cache
+C:\GIC\OrderService.Application\obj\Debug\net8.0\OrderSer.7EAAA39B.Up2Date
+C:\GIC\OrderService.Application\obj\Debug\net8.0\OrderService.Application.dll
+C:\GIC\OrderService.Application\obj\Debug\net8.0\refint\OrderService.Application.dll
+C:\GIC\OrderService.Application\obj\Debug\net8.0\OrderService.Application.pdb
+C:\GIC\OrderService.Application\obj\Debug\net8.0\ref\OrderService.Application.dll

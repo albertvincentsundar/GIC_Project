@@ -1,0 +1,283 @@
+﻿@page "/OrderService"
+@using TestClient.Components
+@using System.ComponentModel.DataAnnotations
+@using global::OrderService.Domain
+@inject OrderApiService OrderService
+@inject UserApiService UserService
+@rendermode InteractiveServer
+@inject ProductDbContext Db
+
+
+ <div>
+    <button type="button" class="btn btn-primary" @onclick="() => SetMode(FormMode.Add)">New Order</button>
+    <button type="button" class="btn btn-primary" @onclick="() => SetMode(FormMode.Query)">Query Order</button>
+    <button type="button" class="btn btn-primary" @onclick="() => SetMode(FormMode.List)">List all Orders</button>
+</div>
+
+@if (mode == FormMode.Add)
+{
+    <h3>Place an Order</h3>
+    <EditForm Model="@order" OnValidSubmit="SubmitOrder">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+  
+        <table class="table table-striped" style="width: 50%;" border="1">
+            <tr>         
+                <th>Order User</th>
+             <th>
+                    <select @bind="selectedUser">
+                        <option value="">-- Select User --</option>
+                        @foreach (var user in users)
+                        {
+                            <option value="@user.Id">@user.Username</option>
+                        }
+                    </select>
+                </th>                   
+                <th>@selectedUser</th>                
+            </tr>   
+        <ValidationMessage For="@(() => order.UserId)" />
+             <tr>
+                <th>Product</th>
+                <th>
+                    <select @onchange="OnProductChange">
+                        <option value="">-- Select Product --</option>
+                        @foreach (var _product in products)
+                        {
+                            <option value="@_product.ProductId">@_product.ProductName</option>
+                        }
+                    </select>
+                </th>
+                <th>@selectedProductId</th>                
+                </tr>
+                <ValidationMessage For="@(() => order.Product)" />
+
+                <tr>
+                <th>Quantity</th>
+                <th>
+                    <InputNumber @bind-Value="Quantity" />
+                    <!-- 
+                    <InputNumber Value="@quantity" ValueChanged="@OnQuantityChanged" ValueExpression="@(() => quantity)" class="form-control" />
+                    <ValidationMessage For="@(() => order.Quantity)" /> -->
+                </th>
+                </tr>
+                <tr>
+                    <th>Price </th>
+                    <th>@ProductPrice </th>
+                </tr>
+            <tr>
+                <th>Total </th>
+                <th>@TotalAmount </th>
+            </tr>
+            <tr>
+                <th colspan="2"><button type="submit">Submit Order</button> </th>
+            </tr>    
+            </table>
+</EditForm>
+}
+else if (mode == FormMode.Query)
+{
+    <!-- Query User -->
+    <h4>Find Order by ID</h4>
+    <input type="text" style="width: 400px; height: 40px;" @bind="searchId" placeholder="Order ID" />    
+    <button type="button" @onclick="FindOrder">Search</button>
+
+    @if (foundOrder is not null)
+    {
+        <p>Found: <strong>@foundOrder.Id </strong> (@foundOrder.UserId)</p>
+        selectedUserName = @users.FirstOrDefault(u => @foundOrder.UserId == u.Id)?.Username;
+        <table class="table table-striped" style="width: 70%;" border="1">
+            <tr>         
+                <th>Order ID</th>
+                <th>User</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Amount</th>
+                </tr>
+            <tr>
+                <td>@foundOrder.Id </td>
+                <td>@selectedUserName </td>
+                <td>@foundOrder.Product</td>
+                <td>@foundOrder.Price</td>
+                <td>@foundOrder.Quantity</td>
+                <td> @(@foundOrder.Price * @foundOrder.Quantity) </td>
+            </tr>
+       </table>
+    }
+    else if (searched)
+    {
+        <p style="color: red">Order not found.</p>
+    }
+}
+else if (mode == FormMode.List)
+{
+    <!-- List All Orders -->
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>User ID</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in allOrders)
+            {
+                <tr>
+                    <td>@order.Id</td>
+                    <td>@order.UserId</td>
+                    <td>@order.Product</td>                    
+                    <td>@order.Price</td>
+                    <td>@order.Quantity</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (submitted && mode == FormMode.Add)
+{ 
+    selectedUserName = @users.FirstOrDefault(u => Guid.Parse(@selectedUser) == u.Id)?.Username;
+    <div class="alert alert-success mt-3">
+        Order submitted for @selectedUserName | with Order id @order.Id.ToString() | for Product: @order.Product | with Quantity : @order.Quantity | at Price: @order.Price
+    </div>
+    submitted = false;
+    order = new();
+}
+
+@code {
+    private Order order = new();
+    private bool submitted = false;
+
+    enum FormMode { None, Add, Query, List }
+    FormMode mode = FormMode.None;
+
+    private List<User> users = new();
+    private List<Product> products = new();
+
+    private decimal? ProductPrice;
+    private decimal? TotalAmount;
+    private int quantity;
+
+    private List<Order> allOrders = [];
+    Order? queryOrder;
+    private string searchId = string.Empty;
+    private bool searched = false;
+    private Order? foundOrder;
+    private string selectedUser;
+    private string selectedUserName;
+    private int selectedProductId;
+    private string selectedProductName;
+    private readonly ILogger<UserApiService> _logger;
+
+    private int _quantity;
+    private int Quantity
+    {
+        get => _quantity;
+        set
+        {
+            if (_quantity != value)
+            {
+                _quantity = value;
+                OnQuantityChanged(value);
+            }
+        }
+    }
+
+    async void SetMode(FormMode selectedMode)
+    {
+        mode = selectedMode;
+        order = new();
+        queryOrder = null;
+        if (selectedMode == FormMode.List)
+            await ListAllOrders();
+    }
+
+    private void OnProductChange(ChangeEventArgs e)
+    {
+        selectedProductId = Convert.ToInt32(e.Value);
+        ProductPrice = products.FirstOrDefault(u => Convert.ToInt32(selectedProductId) == u.ProductId)?.Price;
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        users = await UserService.GetAllAsync();
+        products = Db.Products.ToList();
+    }
+
+    private void OnQuantityChanged(int newValue)
+    {
+        Console.WriteLine($"Quantity changed to: {newValue}");
+        TotalAmount = newValue * ProductPrice;
+        // Add your logic here
+    }
+
+
+    private async Task SubmitOrder()
+    {
+        try
+        {
+            var _selectedProduct = products.FirstOrDefault(u => selectedProductId == u.ProductId);
+            if (_selectedProduct != null)
+            {
+                order.Quantity = Quantity;
+                order.UserId = Guid.Parse(selectedUser);
+                order.Product = _selectedProduct.ProductName;
+                order.Price = _selectedProduct.Price;
+                var createdOrder = await OrderService.CreateOrderAsync(order);
+                order.Id = createdOrder.Id;
+                submitted = true;
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(string.Format("[{0:yyyy-MM-dd HH:mm:ss}] Error in {1}: {2}",
+                     DateTime.Now,
+                     nameof(SubmitOrder),
+                     ex.Message));
+
+        }
+    }
+
+    private async Task FindOrder()
+    {
+        try
+        {
+            await Task.Delay(100); // Simulate work
+            Guid userId = Guid.Parse(searchId);
+            foundOrder = await OrderService.GetOrderByIdAsync(userId);
+            searched = true;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(string.Format("[{0:yyyy-MM-dd HH:mm:ss}] Error in {1}: {2}",
+                     DateTime.Now,
+                     nameof(FindOrder),
+                     ex.Message));
+
+        }
+    }
+
+
+    private async Task ListAllOrders()
+    {
+        try
+        {
+            allOrders = await OrderService.GetAllOrdersAsync();
+            Console.WriteLine("List order button clicked");
+                       
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(string.Format("[{0:yyyy-MM-dd HH:mm:ss}] Error in {1}: {2}",
+                     DateTime.Now,
+                     nameof(ListAllOrders),
+                     ex.Message));
+
+        }
+    }
+} 
+

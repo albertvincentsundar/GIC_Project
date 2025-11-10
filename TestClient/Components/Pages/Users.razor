@@ -1,0 +1,135 @@
+﻿@page "/UserService"
+@using Microsoft.Extensions.Options
+@inject UserApiService UserService
+@rendermode InteractiveServer
+@inject ILogger<User> Logger
+
+<h3>UserService</h3>
+
+<div>
+    <button type="button" class="btn btn-primary"  @onclick="() => SetMode(FormMode.Add)">Add User</button>
+    <button type="button" class="btn btn-primary" @onclick="() => SetMode(FormMode.Query)">Query User</button>
+    <button type="button" class="btn btn-primary" @onclick="() => SetMode(FormMode.List)">List all users</button>
+</div>
+
+<!-- Conditional Forms -->
+@if (mode == FormMode.Add)
+{
+    <EditForm Model="@user" OnValidSubmit="SubmitUser" FormName="UserForm">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="mb-3">
+            <label for="name">Name:</label>
+            <InputText id="name" class="form-control" @bind-Value="user.Username" />
+            <ValidationMessage For="@(() => user.Username)" />
+        </div>
+
+        <div class="mb-3">
+            <label for="email">Email:</label>
+            <InputText id="email" class="form-control" @bind-Value="user.Email" />
+            <ValidationMessage For="@(() => user.Email)" />
+        </div>   
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+        <button type="button" class="btn btn-primary" @onclick="ClearForm">Clear</button>
+    </EditForm>
+}
+else if (mode == FormMode.Query)
+{
+    <!-- Query User -->
+    <h4>Find User by ID</h4>
+    <input type="text" style="width: 400px; height: 40px;" @bind="searchId" placeholder="User ID" />
+    <button type="button" @onclick="FindUser">Search</button>
+
+    @if (foundUser is not null)
+    {
+        <p>Found: <strong>@foundUser.Username </strong> (@foundUser.Email)</p>
+    }
+    else if (searched)
+    {
+        <p style="color: red">User not found.</p>
+    }
+}
+else if (mode == FormMode.List)
+{
+    <!-- List All Users -->
+    <table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+            @foreach (var user in allUsers)
+            {
+                <tr>
+                    <td>@user.Id</td>
+                    <td>@user.Username</td>
+                    <td>@user.Email</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+@if (submitted && mode == FormMode.Add)
+{
+    <div class="alert alert-success mt-3">
+        User created: @user.Username | (@user.Email) with user id : @user.Id.ToString()
+    </div>
+    submitted = false;
+}
+
+
+
+@code {
+
+    private User user = new();
+    private bool submitted = false;
+
+    private string searchId = string.Empty;
+    private User? foundUser;
+    private bool searched = false;
+
+    private List<User> allUsers = [];
+
+    User? queryUser;
+    enum FormMode { None, Add, Query, List }
+    FormMode mode = FormMode.None;
+
+    async void SetMode(FormMode selectedMode)
+    {
+        mode = selectedMode;
+        user = new();
+        queryUser = null;
+        if (selectedMode == FormMode.List) 
+            await ListAllUsers();
+    }
+
+    void ClearForm()
+    {
+        user = new(); // Resets the form
+    }
+    private async Task SubmitUser()
+    {
+        var createdUser = await UserService.CreateUserAsync(user);
+        submitted = true;
+        user.Id = createdUser.Id;
+        //user = new();
+    } 
+
+    private async Task FindUser()
+    {
+        Guid userId = Guid.Parse(searchId);
+        foundUser = await UserService.GetByIdAsync(userId);
+        searched = true;
+    }
+
+   
+    private async Task ListAllUsers()
+    {
+        allUsers = await UserService.GetAllAsync();    
+    }
+}

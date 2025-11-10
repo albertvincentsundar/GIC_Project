@@ -1,0 +1,12 @@
+2025-11-03 18:40:31.038 +08:00 [ERR] [2025-11-03 18:40:31] Error in GetAllAsync: No connection could be made because the target machine actively refused it. (localhost:5000)
+2025-11-03 18:40:36.597 +08:00 [ERR] Unhandled exception in circuit 'ifpYxo8gZROm-kBcPlNezqz476Q0dIGEvg2jk9eH75M'.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at TestClient.Components.Pages.Users.BuildRenderTree(RenderTreeBuilder __builder) in C:\GIC\TestClient\Components\Pages\Users.razor:line 66
+   at Microsoft.AspNetCore.Components.Rendering.ComponentState.RenderIntoBatch(RenderBatchBuilder batchBuilder, RenderFragment renderFragment, Exception& renderFragmentException)
+2025-11-03 18:40:36.617 +08:00 [ERR] [2025-11-03 18:40:36] Error in GetAllAsync: No connection could be made because the target machine actively refused it. (localhost:5000)
+2025-11-03 18:40:39.613 +08:00 [ERR] [2025-11-03 18:40:39] Error in GetAllAsync: No connection could be made because the target machine actively refused it. (localhost:5000)
+2025-11-03 18:40:54.697 +08:00 [ERR] [2025-11-03 18:40:54] Error in GetAllAsync: No connection could be made because the target machine actively refused it. (localhost:5000)
+2025-11-03 18:41:39.710 +08:00 [ERR] Unhandled exception in circuit 'lN0U2Xv_pBT2Zwkok1yUoD1E3CKBVkg8JW7K45sxkrE'.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at TestClient.Components.Pages.Users.BuildRenderTree(RenderTreeBuilder __builder) in C:\GIC\TestClient\Components\Pages\Users.razor:line 66
+   at Microsoft.AspNetCore.Components.Rendering.ComponentState.RenderIntoBatch(RenderBatchBuilder batchBuilder, RenderFragment renderFragment, Exception& renderFragmentException)

@@ -1,0 +1,13 @@
+﻿namespace UserService.Infrastructure;
+
+using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
+using UserService.Domain;
+
+public class UserDbContext : DbContext
+{
+    public UserDbContext(DbContextOptions<UserDbContext> options) : base(options) { }
+
+    public DbSet<User> Users => Set<User>();
+   
+}

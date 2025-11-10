@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "/+hLjykzdQQ=",
+  "success": true,
+  "projectFilePath": "C:\\GIC\\KafkaTopicInitializer\\KafkaTopicInitializer.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\LENOVO\\.nuget\\packages\\confluent.kafka\\2.12.0\\confluent.kafka.2.12.0.nupkg.sha512",
+    "C:\\Users\\LENOVO\\.nuget\\packages\\librdkafka.redist\\2.12.0\\librdkafka.redist.2.12.0.nupkg.sha512"
+  ],
+  "logs": []
+}

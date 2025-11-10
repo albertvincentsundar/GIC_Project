@@ -1,0 +1,22 @@
+# Stage 1: Build
+
+# Use the official .NET SDK image for build
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+# Copy all project files
+COPY ["UserService.API/UserService.API.csproj", "UserService.API/"]
+COPY ["UserService.Infrastructure/UserService.Infrastructure.csproj", "UserService.Infrastructure/"]
+
+# Copy everything else
+COPY . .
+RUN dotnet publish -c Release -o /app
+
+# Stage 2: Runtime
+# Use the ASP.NET runtime image for final container
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
+WORKDIR /app
+COPY --from=build /app .
+EXPOSE 80
+ENTRYPOINT ["dotnet", "UserService.API.dll"]
+
+CMD ["dotnet", "UserService.API.dll"]

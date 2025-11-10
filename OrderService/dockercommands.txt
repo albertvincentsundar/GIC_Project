@@ -1,0 +1,17 @@
+--build & generate docker image
+docker build -t orderservice.api -f Dockerfile .
+
+docker build -t userservice.api -f Dockerfile .
+
+--Ensure each microservice is running in a Docker container and exposed via a port:
+docker run -p 5001:5001 orderservice.api
+
+docker run -d -p 8080:80 your-image-name
+
+--Then start Kafka:
+	--docker compose has to be there to perform this
+
+
+docker-compose down -v
+docker compose up -d
+

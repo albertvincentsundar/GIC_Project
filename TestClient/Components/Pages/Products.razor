@@ -1,0 +1,130 @@
+﻿@page "/Products"
+@using System.ComponentModel.DataAnnotations
+@rendermode InteractiveServer
+@inject ProductDbContext Db
+
+<div>
+    <button type="button" class="btn btn-primary" @onclick="() => SetMode(FormMode.Add)">New Product</button>
+    <button type="button" class="btn btn-primary" @onclick="() => SetMode(FormMode.List)">List all Products</button>
+</div>
+
+@if (mode == FormMode.Add)
+{
+    <h3>Add Product</h3>
+        <EditForm Model="@newProduct" OnValidSubmit="SubmitProduct">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+        <table class="table table-striped" style="width: 50%;" border="1">
+            <tr>         
+            <th>Product Name:</th>
+             <th><InputText @bind-Value="newProduct.ProductName" /></th>
+            </tr>
+            <tr>
+            <th>Price:</th>
+                    <th><InputNumber @bind-Value="newProduct.Price" /></th>
+            </tr>
+            <tr>
+                <th><button type="submit" style="text-align: center;">Submit</button></th>
+                <th><button type="button" style="text-align: center;" @onclick="ClearForm">Clear</button></th>
+            </tr>
+        </table>
+    </EditForm>
+}
+else if (mode == FormMode.List)
+{
+    <!-- List All Orders -->
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Product Id</th>
+                <th>Name</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in allProducts)
+            {
+                <tr>
+                    <td>@product.ProductId</td>
+                    <td>@product.ProductName</td>
+                    <td>@product.Price </td>
+                </tr>
+            }
+        </tbody>
+    </table> 
+}
+
+@if (submitted && mode == FormMode.Add)
+{
+    <div class="alert alert-success mt-3">
+        New product added : Id: @newProduct.ProductId | Product : @newProduct.ProductName | Price : @newProduct.Price
+    </div>
+    submitted = false;
+    newProduct = new();
+}
+
+@code {
+    private Product newProduct = new();
+    private bool submitted = false;
+
+    enum FormMode { None, Add, List }
+    FormMode mode = FormMode.None;
+
+    private List<Product> users = new();
+    private List<Product> allProducts = new List<Product>();
+
+    private readonly ILogger<ProductDbContext> _logger;
+
+    async void SetMode(FormMode selectedMode)
+    {
+        mode = selectedMode;
+        newProduct = new();
+        if (selectedMode == FormMode.List)
+            LoadProducts();
+    }
+
+
+    private async Task SubmitProduct()
+    {
+        try
+        {
+            Db.Products.Add(newProduct);
+            await Db.SaveChangesAsync();
+            submitted = true;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(string.Format("[{0:yyyy-MM-dd HH:mm:ss}] Error in {1}: {2}",
+                     DateTime.Now,
+                     nameof(SubmitProduct),
+                     ex.Message));
+
+        }
+    }
+
+    void ClearForm()
+    {
+        newProduct = new(); // Resets the form
+    }
+
+    private List<Product> LoadProducts()
+    {
+        try
+        {
+            allProducts = Db.Products.ToList();
+            return allProducts;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(string.Format("[{0:yyyy-MM-dd HH:mm:ss}] Error in {1}: {2}",
+                     DateTime.Now,
+                     nameof(LoadProducts),
+                     ex.Message));
+            return null;
+        }
+    }
+
+}
+
+

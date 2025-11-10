@@ -1,0 +1,11 @@
+C:\GIC\OrderService.Domain\bin\Debug\net9.0\OrderService.Domain.deps.json
+C:\GIC\OrderService.Domain\bin\Debug\net9.0\OrderService.Domain.dll
+C:\GIC\OrderService.Domain\bin\Debug\net9.0\OrderService.Domain.pdb
+C:\GIC\OrderService.Domain\obj\Debug\net9.0\OrderService.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\GIC\OrderService.Domain\obj\Debug\net9.0\OrderService.Domain.AssemblyInfoInputs.cache
+C:\GIC\OrderService.Domain\obj\Debug\net9.0\OrderService.Domain.AssemblyInfo.cs
+C:\GIC\OrderService.Domain\obj\Debug\net9.0\OrderService.Domain.csproj.CoreCompileInputs.cache
+C:\GIC\OrderService.Domain\obj\Debug\net9.0\OrderService.Domain.dll
+C:\GIC\OrderService.Domain\obj\Debug\net9.0\refint\OrderService.Domain.dll
+C:\GIC\OrderService.Domain\obj\Debug\net9.0\OrderService.Domain.pdb
+C:\GIC\OrderService.Domain\obj\Debug\net9.0\ref\OrderService.Domain.dll

@@ -1,0 +1,15 @@
+C:\GIC\OrderService.Infrastructure\bin\Debug\net9.0\OrderService.Infrastructure.deps.json
+C:\GIC\OrderService.Infrastructure\bin\Debug\net9.0\OrderService.Infrastructure.dll
+C:\GIC\OrderService.Infrastructure\bin\Debug\net9.0\OrderService.Infrastructure.pdb
+C:\GIC\OrderService.Infrastructure\bin\Debug\net9.0\OrderService.Domain.dll
+C:\GIC\OrderService.Infrastructure\bin\Debug\net9.0\OrderService.Domain.pdb
+C:\GIC\OrderService.Infrastructure\obj\Debug\net9.0\OrderService.Infrastructure.csproj.AssemblyReference.cache
+C:\GIC\OrderService.Infrastructure\obj\Debug\net9.0\OrderService.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\GIC\OrderService.Infrastructure\obj\Debug\net9.0\OrderService.Infrastructure.AssemblyInfoInputs.cache
+C:\GIC\OrderService.Infrastructure\obj\Debug\net9.0\OrderService.Infrastructure.AssemblyInfo.cs
+C:\GIC\OrderService.Infrastructure\obj\Debug\net9.0\OrderService.Infrastructure.csproj.CoreCompileInputs.cache
+C:\GIC\OrderService.Infrastructure\obj\Debug\net9.0\OrderSer.30472D0A.Up2Date
+C:\GIC\OrderService.Infrastructure\obj\Debug\net9.0\OrderService.Infrastructure.dll
+C:\GIC\OrderService.Infrastructure\obj\Debug\net9.0\refint\OrderService.Infrastructure.dll
+C:\GIC\OrderService.Infrastructure\obj\Debug\net9.0\OrderService.Infrastructure.pdb
+C:\GIC\OrderService.Infrastructure\obj\Debug\net9.0\ref\OrderService.Infrastructure.dll
